@@ -1,0 +1,18 @@
+## Live timer-precision measurement inside the fm-remote Herdr session on the real remote macOS second mate, code root at ae7b2921 with both agents loaded as spawn type = interactive (4) (source: laptop-temp-setup.md / temp-4-timer.txt, 2026-11-26)
+
+{"id":"cli:workspace:close","result":{"type":"ok"}}
+
+{"id":"cli:pane:list","result":{"panes":[],"type":"pane_list"}}
+
+{"id":"cli:workspace:list","result":{"type":"workspace_list","workspaces":[]}}
+cleaned
+pid=83847 sleep50x10ms=0.61s busy_timeout500ms=0.53s
+pid=83926 sleep50x10ms=0.61s busy_timeout500ms=0.54s
+pid=83999 sleep50x10ms=0.60s busy_timeout500ms=0.54s
+PROBE-DONE
+
+    | Where | 50 x sleep(0.01) | SQLite busy_timeout 500 ms |
+    | --- | --- | --- |
+    | In session | 0.60-0.61 s | 0.53-0.54 s |
+    | Plain ssh on the same laptop | 0.59-0.60 s | 0.57-0.58 s |
+    | Earlier, in session without ProcessType | 3.3-4.3 s | 1.5-2.0 s |

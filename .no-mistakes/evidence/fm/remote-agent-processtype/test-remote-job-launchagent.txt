@@ -1,4 +1,4 @@
-## tests/fm-remote-job-launchagent.test.sh at ae7b2921, test round 3
+## tests/fm-remote-job-launchagent.test.sh at b9f00068
 ok - a LaunchAgent without ProcessType=Interactive is out of contract
 ok - a loaded job keeps failing its contract until it reloads with the interactive spawn type
 ok - a stale-code crash heartbeat cannot count as replacement readiness

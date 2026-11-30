@@ -1,0 +1,8 @@
+## Changes to the ProcessType/launchd paths between the live-driven head ae7b2921 and b9f00068
+ bin/fm-remote-doctor.sh     | 40 +++++++++++++++++++++++++++++++++++++---
+ bin/fm-remote-entrypoint.sh |  2 +-
+ 2 files changed, 38 insertions(+), 4 deletions(-)
+
+fm-remote-job-lib.sh / fm-remote-herdr-guard.sh: unchanged
+fm-remote-doctor.sh: only main's merged check_herdr_detached note (non-blocking) and note rendering; lines touching ProcessType / spawn type / render / reload / bootout:
+(none changed)

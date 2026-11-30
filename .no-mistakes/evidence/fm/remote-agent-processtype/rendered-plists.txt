@@ -1,17 +1,15 @@
-## Rendered LaunchAgent plists at ae7b2921, validated by macOS plutil (no launchctl run)
-### Herdr agent: bin/fm-remote-doctor.sh render_launch_agent (function bodies extracted verbatim from the script, run in a disposable home)
-render exit=0
-<tmp>/herdr.plist: OK
-{'Label': 'dev.firstmate.herdr.fm-remote', 'LimitLoadToSessionType': 'Aqua', 'ProcessType': 'Interactive', 'RunAtLoad': True, 'KeepAlive': {'SuccessfulExit': False}, 'ThrottleInterval': 10}
-plutil -extract ProcessType: Interactive
-### Remote job agent: bin/fm-remote-job-lib.sh fm_remote_job_render_launchagent (library sourced)
-render exit=0
-<tmp>/job.plist: OK
-{'Label': 'dev.firstmate.remote-job', 'LimitLoadToSessionType': 'Aqua', 'ProcessType': 'Interactive', 'RunAtLoad': True, 'KeepAlive': True}
-plutil -extract ProcessType: Interactive
-### Base (4b1d93d2) renders for comparison
-base job plist ProcessType: <tmp>/base-job.plist: Could not extract value, error: No value at that key path or invalid key path: ProcessType
-diff base -> head job plist:
-19a20,21
-> 	<key>ProcessType</key>
-> 	<string>Interactive</string>
+## Rendered remote LaunchAgent plists at HEAD b9f00068, checked with macOS plutil (no launchctl run)
+### dev.firstmate.remote-job via bin/fm-remote-job-lib.sh fm_remote_job_write_launchagent (disposable HOME)
+plist: home/Library/LaunchAgents/dev.firstmate.remote-job.plist
+home/Library/LaunchAgents/dev.firstmate.remote-job.plist: OK
+ProcessType=Interactive
+contract (fresh write): match
+after stripping (base-style plist) ProcessType=home/Library/LaunchAgents/dev.firstmate.remote-job.plist: Could not extract value, error: No value at that key path or invalid key path: ProcessType
+contract (base plist): stale -> must be rewritten
+after rewrite ProcessType=Interactive
+contract (rewritten): match
+
+### dev.firstmate.herdr.fm-remote via bin/fm-remote-doctor.sh render_launch_agent (functions loaded from the doctor source)
+herdr.plist: OK
+ProcessType=Interactive
+LimitLoadToSessionType=Aqua RunAtLoad=true KeepAlive.SuccessfulExit=false
